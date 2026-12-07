@@ -6,6 +6,10 @@ import { connect } from "@/lib/content";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
+const fieldClass =
+  "w-full border-b border-line bg-transparent py-3 text-paper outline-none transition-colors focus:border-accent";
+const labelClass = "mb-2 block text-xs uppercase tracking-widest text-paper-dim";
+
 export default function ConnectForm({ defaultAudience }: { defaultAudience?: string }) {
   const [status, setStatus] = useState<Status>("idle");
 
@@ -27,6 +31,7 @@ export default function ConnectForm({ defaultAudience }: { defaultAudience?: str
     formData.append("_template", "table");
     formData.append("_captcha", "false");
     formData.append("_replyto", String(formData.get("email") || ""));
+    formData.append("_honey", "");
 
     try {
       const res = await fetch(endpoint, {
@@ -52,9 +57,9 @@ export default function ConnectForm({ defaultAudience }: { defaultAudience?: str
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-2xl border border-accent/30 bg-panel/60 p-8 text-center"
+        className="rounded-2xl border border-accent/30 bg-panel p-8"
       >
-        <p className="font-display text-xl text-accent-bright">{connect.form.successMessage}</p>
+        <p className="font-display text-xl text-accent">{connect.form.successMessage}</p>
       </motion.div>
     );
   }
@@ -62,17 +67,12 @@ export default function ConnectForm({ defaultAudience }: { defaultAudience?: str
   return (
     <form onSubmit={handleSubmit} className="space-y-6" name="connect">
       <div>
-        <label htmlFor="audience" className="mb-2 block text-xs uppercase tracking-widest text-paper-dim">
-          I am a...
+        <label htmlFor="audience" className={labelClass}>
+          {connect.form.fields.audience}
         </label>
-        <select
-          id="audience"
-          name="audience"
-          defaultValue={initialAudience}
-          className="w-full border-b border-line bg-transparent py-3 text-paper outline-none transition-colors focus:border-accent"
-        >
+        <select id="audience" name="audience" defaultValue={initialAudience} className={fieldClass}>
           {connect.audienceOptions.map((option) => (
-            <option key={option.value} value={option.value} className="bg-ink-soft">
+            <option key={option.value} value={option.value} className="bg-ink text-paper">
               {option.label}
             </option>
           ))}
@@ -80,57 +80,27 @@ export default function ConnectForm({ defaultAudience }: { defaultAudience?: str
       </div>
 
       <div>
-        <label htmlFor="name" className="mb-2 block text-xs uppercase tracking-widest text-paper-dim">
+        <label htmlFor="name" className={labelClass}>
           {connect.form.fields.name}
-          <span className="text-accent-bright"> *</span>
+          <span className="text-accent"> *</span>
         </label>
-        <input
-          id="name"
-          name="name"
-          type="text"
-          required
-          className="w-full border-b border-line bg-transparent py-3 text-paper outline-none transition-colors focus:border-accent"
-        />
+        <input id="name" name="name" type="text" required className={fieldClass} />
       </div>
 
       <div>
-        <label htmlFor="email" className="mb-2 block text-xs uppercase tracking-widest text-paper-dim">
+        <label htmlFor="email" className={labelClass}>
           {connect.form.fields.email}
-          <span className="text-accent-bright"> *</span>
+          <span className="text-accent"> *</span>
         </label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          required
-          className="w-full border-b border-line bg-transparent py-3 text-paper outline-none transition-colors focus:border-accent"
-        />
+        <input id="email" name="email" type="email" required className={fieldClass} />
       </div>
 
       <div>
-        <label htmlFor="company" className="mb-2 block text-xs uppercase tracking-widest text-paper-dim">
-          {connect.form.fields.company}
-        </label>
-        <input
-          id="company"
-          name="company"
-          type="text"
-          className="w-full border-b border-line bg-transparent py-3 text-paper outline-none transition-colors focus:border-accent"
-        />
-      </div>
-
-      <div>
-        <label htmlFor="message" className="mb-2 block text-xs uppercase tracking-widest text-paper-dim">
+        <label htmlFor="message" className={labelClass}>
           {connect.form.fields.message}
-          <span className="text-accent-bright"> *</span>
+          <span className="text-accent"> *</span>
         </label>
-        <textarea
-          id="message"
-          name="message"
-          required
-          rows={5}
-          className="w-full resize-none border-b border-line bg-transparent py-3 text-paper outline-none transition-colors focus:border-accent"
-        />
+        <textarea id="message" name="message" required rows={5} className={`${fieldClass} resize-none`} />
       </div>
 
       <p className="text-sm leading-relaxed text-paper-dim">
@@ -140,12 +110,12 @@ export default function ConnectForm({ defaultAudience }: { defaultAudience?: str
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="mt-4 w-full rounded-full bg-accent px-8 py-3.5 text-sm tracking-wide text-ink transition-colors hover:bg-accent-bright disabled:opacity-60 sm:w-auto"
+        className="mt-4 w-full rounded-full bg-accent px-8 py-3.5 text-sm font-medium tracking-wide text-white transition-colors hover:bg-accent-bright disabled:opacity-60 sm:w-auto"
       >
         {status === "submitting" ? "Sending…" : connect.form.submitLabel}
       </button>
 
-      {status === "error" && <p className="text-sm text-red-400">{connect.form.errorMessage}</p>}
+      {status === "error" && <p className="text-sm text-red-600">{connect.form.errorMessage}</p>}
     </form>
   );
 }

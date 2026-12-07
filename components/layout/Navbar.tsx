@@ -1,6 +1,6 @@
 "use client";
 
-import Logo from "@/components/ui/Logo";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
@@ -35,10 +35,18 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-10">
         <Link
           href="/"
-          className="font-display text-lg tracking-wide text-paper"
+          aria-label={siteMeta.name}
+          className="inline-flex items-center"
           data-cursor-hover
         >
-          <span className="inline-flex items-center gap-3"><Logo size={30} />{siteMeta.name}</span>
+          <Image
+            src="/brand/jjpro-logo-white.png"
+            alt={siteMeta.name}
+            width={2172}
+            height={721}
+            priority
+            className="h-7 w-auto"
+          />
         </Link>
 
         <nav className="hidden items-center gap-10 md:flex">

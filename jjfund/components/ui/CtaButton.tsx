@@ -5,7 +5,7 @@ const base =
   "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-all duration-300";
 
 const variants = {
-  solid: "bg-accent text-ink hover:bg-accent-bright shadow-[0_0_0_1px_rgba(185,138,62,0.4)] hover:shadow-[0_0_24px_rgba(185,138,62,0.45)]",
+  solid: "bg-accent text-white hover:bg-accent-bright shadow-[0_10px_30px_rgba(30,63,214,0.25)] hover:shadow-[0_14px_36px_rgba(30,63,214,0.35)]",
   outline: "border border-line text-paper hover:border-accent hover:text-accent-bright",
   ghost: "text-paper-dim hover:text-paper",
 };
