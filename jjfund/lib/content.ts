@@ -16,13 +16,12 @@ export const siteMeta = {
   url: "https://www.avenornexus.com",
 };
 
+// Max 5 plain nav items per consolidated feedback (Dec 2026); "Talk to us" is the
+// only highlighted item. Everything else stays reachable from the footer sitemap.
 export const navLinks = [
   { label: "What We Do", href: "/what-we-do" },
-  { label: "GCC", href: "/gcc" },
-  { label: "AI & Automation", href: "/ai-automation" },
-  { label: "Investors", href: "/investors" },
-  { label: "Partners", href: "/partners" },
-  { label: "Insights", href: "/insights" },
+  { label: "Ventures", href: "/#ventures" },
+  { label: "Ecosystem", href: "/ecosystem" },
   { label: "About", href: "/about" },
 ];
 
@@ -41,8 +40,29 @@ export const footerLinks = {
     { label: "Partners", href: "/partners" },
     { label: "Insights", href: "/insights" },
     { label: "About", href: "/about" },
+    { label: "Ecosystem", href: "/ecosystem" },
+    { label: "Readiness Assessment", href: "/readiness" },
     { label: "Connect", href: "/connect" },
   ],
+};
+
+// ---------------------------------------------------------------------------
+// TRUST & CONTACT DETAILS (footer)
+// ---------------------------------------------------------------------------
+// TODO: replace with real client content — business email, phone, office
+// address and company registration details were requested in the Dec 2026
+// feedback but not supplied. Leave empty to omit the line; do not invent.
+export const trust = {
+  businessEmail: "",
+  phone: "",
+  address: "",
+  registration: "",
+  // WhatsApp stays as a contact channel (the floating bubble was removed per feedback).
+  whatsapp: { number: "919960642414", label: "WhatsApp" },
+  linkedin: "https://www.linkedin.com/in/jignesh1409/",
+  // TODO: replace with real client content — Calendly (or similar) booking link.
+  bookingUrl: "",
+  lastUpdated: "December 2026",
 };
 
 // ---------------------------------------------------------------------------
@@ -98,38 +118,259 @@ export const corridorCities = ["New York", "San Francisco", "London", "Singapore
 export const home = {
   hero: {
     eyebrow: "WEST → ASIA · AI-NATIVE",
-    title: "The corridor between Western startups and Asia — run on AI, not spreadsheets.",
+    // One-line identity from the consolidated feedback (10 words, left-aligned).
+    title: "We build and back companies between the West and Asia.",
     subtitle:
-      "We help founders raise capital, build capability in India, and scale across Asia. And we give investors vetted access to the AI and SaaS companies crossing the corridor. One partner for capital, build, and expansion.",
+      "A venture platform, fund and build partner in one. Founders get capital, capability and a route into Asia; investors get vetted AI and SaaS deal flow across the corridor.",
     primaryCta: { label: "Start a conversation", href: "/connect" },
-    secondaryCta: { label: "For investors", href: "/investors" },
-  },
-  corridor: {
-    kicker: "The Corridor",
-    body: "A strip that makes the geography instant — the West on one side, Asia on the other, and us in the middle.",
+    // One button only; the second action is a text link (per feedback).
+    secondaryLink: { label: "For investors →", href: "/investors" },
+    // TODO: replace with real client content — 4–5 client/partner logos shown in a
+    // single line under the hero. Empty = strip hidden.
+    logoStrip: [] as { name: string; src: string }[],
   },
   whatWeDo: {
     kicker: "What We Do",
     heading: "Four ways we move founders forward, plus our flagship.",
     body: "Capital & Fundraising, Venture Studio & Acceleration, Advisory & Expansion, Operating Support — and GCC Establishment.",
   },
-  aiEdge: {
-    kicker: "The AI Edge",
-    heading: "Most firms in this business run on spreadsheets, calls, and gut feel.",
-    body: "We run on AI and automation — so decisions are faster, analysis is deeper, and the cost comes down.",
-    cta: { label: "Read how", href: "/ai-automation" },
+  whyUs: {
+    kicker: "Why Avenor",
+    heading: "One accountable partner for the whole corridor.",
+    points: [
+      {
+        title: "The whole corridor, not one slice",
+        body: "A fund, an advisory and a build partner in one — competitors sell a piece, we own the outcome across capital, build and expansion.",
+      },
+      {
+        title: "Run on AI, not spreadsheets",
+        body: "AI and automation do the heavy lifting — sourcing, analysis, matching, dashboards — so decisions are faster and the cost comes down.",
+      },
+      {
+        title: "On the ground on both sides",
+        body: "Mumbai-based leadership with a Western-facing practice — the West ↔ Asia bridge, in person, not over email.",
+      },
+      {
+        title: "Regulated work done properly",
+        body: "Entity, tax, payroll and compliance sit with our vetted professional partner network — never improvised, never dropped on you.",
+      },
+    ],
   },
-  serve: {
-    kicker: "Who We Serve",
-    heading: "Three doors — one partner behind each of them.",
+  journey: {
+    kicker: "How It Works",
+    heading: "The first 90 days with Avenor.",
+    body: "Click each stage to see what happens and which services it draws on.",
+    stages: [
+      {
+        key: "identify",
+        label: "Identify",
+        weeks: "Weeks 1–2",
+        summary:
+          "We map your position and the opportunity: market, geography, competition and the capital picture. You get a clear read on where to play across the corridor.",
+        services: ["Advisory & Expansion", "AI-driven market analysis"],
+      },
+      {
+        key: "validate",
+        label: "Validate",
+        weeks: "Weeks 3–5",
+        summary:
+          "We pressure-test the plan against real data and real conversations — customers, partners, investors — before serious money moves.",
+        services: ["Venture Studio & Acceleration", "AI & Automation"],
+      },
+      {
+        key: "build",
+        label: "Build",
+        weeks: "Weeks 6–10",
+        summary:
+          "We stand up what the plan needs: the India team or GCC, the operating stack, the investor narrative and data room.",
+        services: ["GCC Establishment", "Operating Support"],
+      },
+      {
+        key: "fund-launch",
+        label: "Fund & Launch",
+        weeks: "Weeks 10–12",
+        summary:
+          "We take the raise to the right investors and put the venture in market — warm introductions, diligence support, launch execution.",
+        services: ["Capital & Fundraising", "Advisory & Expansion"],
+      },
+      {
+        key: "scale",
+        label: "Scale",
+        weeks: "Day 90 →",
+        summary:
+          "We stay on as your corridor partner: hiring, dashboards, expansion decisions and the next round — one name on the outcome.",
+        services: ["Operating Support", "Capital & Fundraising"],
+      },
+    ],
   },
+  notFor: {
+    kicker: "Honest Filter",
+    heading: "Who this is not for.",
+    points: [
+      "Founders who want a pitch deck polished but no commitment to building across the corridor.",
+      "Companies looking for a pure software vendor — we build and back ventures, we don't sell hours.",
+      "Anyone who wants regulated compliance work done casually — that sits with our professional partners, by the book.",
+    ],
+  },
+  priceSignal:
+    "Engagements are scoped to the venture — studio, advisory and capital work is priced per mandate and discussed on the first call.",
   proof: {
     kicker: "Selected Work",
     // TODO: replace with real client content — populate only once real outcomes exist
     // (teams stood up, capital arranged, companies supported). Do not launch with
     // invented figures or logos — credibility here is the whole game.
     note: "Selected outcomes — teams stood up, capital arranged, companies supported — will appear here as they're verified.",
+    numbers: [] as { value: string; label: string }[],
+    testimonials: [] as { quote: string; name: string; role: string }[],
   },
+  ventures: {
+    kicker: "Ventures & Team",
+    heading: "What we're building, and who's behind it.",
+    // Ventures wall — each venture with a status.
+    list: [
+      {
+        name: "JJ PRO",
+        status: "Live",
+        line: "Growth and fundraising consultancy — brand, capital and cross-border growth for founders.",
+        href: "https://www.jjpro.in",
+      },
+      {
+        name: "Merovant Global",
+        status: "Live",
+        line: "Cross-border trade and sourcing — connecting exporters, manufacturers and buyers.",
+        href: "https://merovant.co",
+      },
+    ],
+  },
+  founder: {
+    kicker: "Founder",
+    name: "Jignesh (JJ) P Jain",
+    anchorLine:
+      "Venture Partner · Cross-Border Investor — helping VCs & family offices source, evaluate, and scale AI/SaaS investments.",
+    presence: "Mumbai-based global operator — the West ↔ Asia bridge, in person.",
+    linkedin: "https://www.linkedin.com/in/jignesh1409/",
+    photo: "/jignesh-jain.jpg",
+    photoCaption: "Mumbai office",
+  },
+  faq: {
+    kicker: "FAQ",
+    heading: "Common questions.",
+    items: [
+      {
+        q: "What exactly is Avenor Nexus?",
+        a: "A venture platform connecting Western startups with Asia — part fund, part advisory, part build partner. We help founders raise capital, build capability in India and scale across the corridor.",
+      },
+      {
+        q: "Who do you work with?",
+        a: "Founders crossing between the West and Asia, VCs and family offices looking for vetted AI and SaaS deal flow, and the professional partners who deliver the regulated work around a venture.",
+      },
+      {
+        q: "What does the first 90 days look like?",
+        a: "Five stages: Identify, Validate, Build, Fund & Launch, then Scale. See the journey map above for what each stage involves.",
+      },
+      {
+        q: "How fast can you stand up an India team?",
+        a: "Our GCC flagship plans, staffs and scales a capability centre in weeks rather than quarters — AI-driven talent matching does the compression. Regulated setup runs through our professional partner network.",
+      },
+      {
+        q: "Do you take equity or charge fees?",
+        a: "Engagements are scoped per venture — studio, advisory and capital work is priced per mandate. We walk through the model on the first call.",
+      },
+      {
+        q: "Where are you based?",
+        a: "Mumbai, working across the West–Asia corridor — New York, San Francisco, London, Singapore, Mumbai and Bangalore.",
+      },
+    ],
+    stillQuestions: "Still have questions? Book a consultation with our team.",
+  },
+  ecosystemTeaser: {
+    kicker: "Our Ecosystem",
+    heading: "Three brands, one corridor.",
+    body: "JJ PRO, Avenor Nexus and Merovant Global — advisory, venture building and trade, working as one system for companies crossing between the West and Asia.",
+    cta: { label: "Explore the ecosystem", href: "/ecosystem" },
+  },
+  contactCta: {
+    heading: "Tell us which side of the corridor you're on.",
+    body: "One short form, and we reply within 2 working days.",
+    button: { label: "Talk to us", href: "/connect" },
+  },
+};
+
+// ---------------------------------------------------------------------------
+// ECOSYSTEM PAGE
+// ---------------------------------------------------------------------------
+
+export const ecosystem = {
+  eyebrow: "OUR ECOSYSTEM",
+  title: "Three brands, one corridor.",
+  subtitle:
+    "JJ PRO, Avenor Nexus and Merovant Global complement each other — advisory and fundraising, venture building and capital, and cross-border trade — so companies crossing between the West and Asia deal with one system, not ten vendors.",
+  brands: [
+    {
+      name: "JJ PRO",
+      role: "Advise & Raise",
+      line: "Growth and fundraising consultancy — brand, capital and go-to-market for founders, deal flow for investors.",
+      href: "https://www.jjpro.in",
+    },
+    {
+      name: "Avenor Nexus",
+      role: "Build & Back",
+      line: "The venture platform — capital, venture building, AI-native operations and India capability centres.",
+      href: "/",
+    },
+    {
+      name: "Merovant Global",
+      role: "Trade & Deliver",
+      line: "Cross-border trade and sourcing — exporters, manufacturers and buyers connected across the corridor.",
+      href: "https://merovant.co",
+    },
+  ],
+};
+
+// ---------------------------------------------------------------------------
+// STARTUP READINESS ASSESSMENT
+// ---------------------------------------------------------------------------
+
+export const readiness = {
+  eyebrow: "READINESS ASSESSMENT",
+  title: "How ready is your venture to cross the corridor?",
+  subtitle:
+    "Rate your venture across four dimensions — innovation, viability, scalability and founder fit — and get an overall score out of 100. Two minutes, no email required.",
+  dimensions: [
+    {
+      key: "innovation",
+      label: "Innovation",
+      questions: [
+        "Our product solves a problem in a way competitors don't.",
+        "We use technology (including AI) as a real advantage, not a label.",
+      ],
+    },
+    {
+      key: "viability",
+      label: "Viability",
+      questions: [
+        "Customers already pay us, or a clear buyer is identified.",
+        "We know our unit economics — what it costs to win and serve a customer.",
+      ],
+    },
+    {
+      key: "scalability",
+      label: "Scalability",
+      questions: [
+        "Our model grows revenue faster than headcount.",
+        "Our operations would survive entering a second market.",
+      ],
+    },
+    {
+      key: "founder-fit",
+      label: "Founder Fit",
+      questions: [
+        "The founding team has lived the problem we're solving.",
+        "We're committed to building across the West–Asia corridor, not just exploring it.",
+      ],
+    },
+  ],
+  cta: { label: "Discuss your score with us", href: "/connect" },
 };
 
 // ---------------------------------------------------------------------------
@@ -324,23 +565,45 @@ export const connect = {
   eyebrow: "CONNECT",
   title: "Tell us which side of the corridor you're on.",
   subtitle:
-    "One short form and a call booking, routed by audience — founder, investor, or partner — so every enquiry lands in the right conversation.",
+    "One short form, routed by audience — founder, investor, or partner — so every enquiry lands in the right conversation.",
+  responseTime: "We reply within 2 working days.",
   audienceOptions: [
     { value: "founder", label: "Founder" },
     { value: "investor", label: "Investor" },
     { value: "partner", label: "Partner" },
   ],
   form: {
-    heading: "Send a message",
-    submitLabel: "Send message",
-    successMessage: "Thanks — we'll route this to the right conversation shortly.",
+    heading: "Book a 20-minute call",
+    // Button text states the action (per feedback).
+    submitLabel: "Book a 20-minute call",
+    successMessage: "Thanks — we reply within 2 working days with next steps for your call.",
     errorMessage: "Something went wrong. Please try again.",
+    // Four fields at most: name, email, who you are, one text box.
     fields: {
       name: "Name",
       email: "Email",
-      company: "Company",
-      message: "Message",
+      audience: "Who you are",
+      message: "What are you building or looking for?",
     },
+  },
+  whatNext: {
+    heading: "What happens next",
+    steps: [
+      "We review your details within 48 hours.",
+      "A 20-minute strategy call with the team.",
+      "A clear, tailored roadmap for your venture.",
+    ],
+  },
+  booking: {
+    heading: "Prefer to pick a time directly?",
+    body: "Grab a slot on the calendar — 20 minutes, video call.",
+    // trust.bookingUrl holds the Calendly (or similar) link; hidden until supplied.
+    ctaLabel: "Open the calendar",
+  },
+  readinessTeaser: {
+    heading: "Not sure you're ready?",
+    body: "Take the 2-minute Startup Readiness Assessment and get a score out of 100.",
+    cta: { label: "Take the assessment", href: "/readiness" },
   },
   directEmail: {
     heading: "Reach the team",

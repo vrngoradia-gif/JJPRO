@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { footerLinks, siteMeta } from "@/lib/content";
 
@@ -19,7 +20,13 @@ export default function Footer() {
         <div className="flex flex-col gap-8 border-b border-line/60 pb-14 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="eyebrow mb-4">Let&apos;s build something</p>
-            <p className="h-display-lg gold-gradient-text">{siteMeta.name}</p>
+            <Image
+              src="/brand/jjpro-logo-white.png"
+              alt={siteMeta.name}
+              width={2172}
+              height={721}
+              className="h-16 w-auto"
+            />
           </div>
           <Link
             href="/contact"

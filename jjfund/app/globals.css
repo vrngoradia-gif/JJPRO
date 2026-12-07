@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Palette — institutional deep navy + brass/gold + steel-blue */
-  --color-ink: #0a0e1a;
-  --color-ink-soft: #0e1424;
-  --color-panel: #131b2e;
-  --color-line: #253048;
-  --color-paper: #f2f4f8;
-  --color-paper-dim: #97a2b8;
-  --color-accent: #b98a3e;
-  --color-accent-bright: #d9ad63;
-  --color-accent-dim: #8a672c;
-  --color-steel: #5b8ec9;
+  /* Palette — paper background, ink text, one accent (per Dec 2026 consolidated feedback) */
+  --color-ink: #faf8f2;
+  --color-ink-soft: #f0ebdd;
+  --color-panel: #ffffff;
+  --color-line: #ddd5c2;
+  --color-paper: #17130b;
+  --color-paper-dim: #5d5744;
+  --color-accent: #1e3fd6;
+  --color-accent-bright: #16309f;
+  --color-accent-dim: #b9c4f2;
+  --color-steel: #1e3fd6;
 
   --font-display: var(--font-newsreader);
   --font-sans: var(--font-inter);
@@ -31,13 +31,15 @@ body {
   background: var(--color-ink);
   color: var(--color-paper);
   font-family: var(--font-sans);
+  font-size: 17.5px;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
 
 ::selection {
-  background: var(--color-accent-bright);
-  color: var(--color-ink);
+  background: var(--color-accent);
+  color: #ffffff;
 }
 
 .text-balance {
@@ -75,31 +77,28 @@ body {
   letter-spacing: 0.2em;
   font-size: 0.72rem;
   font-weight: 600;
-  color: var(--color-accent-bright);
+  color: var(--color-accent);
 }
 
+/* Single accent — no gradients */
 .accent-gradient-text {
-  background: linear-gradient(120deg, var(--color-steel), var(--color-accent-bright) 55%, var(--color-accent));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--color-accent);
 }
 
 .glow-border {
   border: 1px solid var(--color-line);
-  box-shadow: 0 0 0 1px rgba(185, 138, 62, 0.12);
 }
 
 /* Bridge motif — horizontal connecting line between city nodes */
 .bridge-line {
-  background: linear-gradient(90deg, transparent, var(--color-accent) 15%, var(--color-steel) 50%, var(--color-accent) 85%, transparent);
+  background: linear-gradient(90deg, transparent, var(--color-accent) 15%, var(--color-accent-dim) 50%, var(--color-accent) 85%, transparent);
 }
 
 /* Subtle grid texture for section backgrounds */
 .grid-texture {
   background-image:
-    linear-gradient(to right, rgba(242, 244, 248, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(242, 244, 248, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(23, 19, 11, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 19, 11, 0.05) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -114,9 +113,9 @@ body {
   }
 }
 
-/* Assistant widget + network strip theme */
+/* Assistant widget + network strip theme (light) */
 :root {
-  --aw-bg: #0e1424; --aw-soft: #131b2e; --aw-fg: #f2f4f8; --aw-dim: #97a2b8; --aw-line: #253048;
-  --aw-accent: #b98a3e; --aw-accent-fg: #0a0e1a; --aw-font: var(--font-inter), system-ui, sans-serif;
-  --net-bg: #0e1424; --net-fg: #f2f4f8; --net-dim: #97a2b8; --net-line: #253048; --net-accent: #d9ad63;
+  --aw-bg: #faf8f2; --aw-soft: #f0ebdd; --aw-fg: #17130b; --aw-dim: #5d5744; --aw-line: #ddd5c2;
+  --aw-accent: #1e3fd6; --aw-accent-fg: #ffffff; --aw-font: var(--font-inter), system-ui, sans-serif;
+  --net-bg: #f0ebdd; --net-fg: #17130b; --net-dim: #5d5744; --net-line: #ddd5c2; --net-accent: #1e3fd6;
 }
